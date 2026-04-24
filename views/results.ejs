@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results — DiabetesAI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+</head>
+<body class="results-page">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🩺</span>
+        <span class="logo-text">DiabetesAI</span>
+      </a>
+      <div class="nav-links">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/predict" class="nav-link">Predict</a>
+        <a href="/health-tips" class="nav-link">Health Tips</a>
+        <a href="/profile" class="nav-link">Profile</a>
+        <a href="/logout" class="nav-link btn-outline">Logout</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="results-header">
+        <h1 class="page-title">📋 Prediction <span class="gradient-text">Results</span></h1>
+      </div>
+
+      <!-- Risk Overview Card -->
+      <div class="result-overview">
+        <div class="risk-gauge-container">
+          <div class="risk-gauge" id="riskGauge">
+            <svg viewBox="0 0 200 120" class="gauge-svg">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#10b981"/>
+                  <stop offset="33%" style="stop-color:#f59e0b"/>
+                  <stop offset="66%" style="stop-color:#f97316"/>
+                  <stop offset="100%" style="stop-color:#ef4444"/>
+                </linearGradient>
+              </defs>
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12" stroke-linecap="round"/>
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGrad)" stroke-width="12" stroke-linecap="round"
+                    stroke-dasharray="251" stroke-dashoffset="<%= 251 - (result.probability / 100 * 251) %>"
+                    class="gauge-fill"/>
+              <text x="100" y="85" text-anchor="middle" class="gauge-value"><%= result.probability %>%</text>
+              <text x="100" y="105" text-anchor="middle" class="gauge-label">Risk Probability</text>
+            </svg>
+          </div>
+          <div class="risk-details">
+            <div class="risk-level-display">
+              <span class="risk-badge risk-<%= result.risk_level.toLowerCase().replace(' ', '-') %> large">
+                <%= result.risk_level %> Risk
+              </span>
+            </div>
+            <div class="severity-meter">
+              <span class="severity-label">Severity Score</span>
+              <div class="severity-bar">
+                <div class="severity-fill" style="width: <%= result.severity_score * 10 %>%">
+                  <span><%= result.severity_score %>/10</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Health Metrics -->
+      <div class="results-grid">
+        <!-- Input Summary -->
+        <div class="result-card input-card">
+          <h2>📊 Your Health Metrics</h2>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <span class="metric-label">Pregnancies</span>
+              <span class="metric-value"><%= inputData.pregnancies %></span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Glucose</span>
+              <span class="metric-value <%= inputData.glucose > 140 ? 'danger' : inputData.glucose > 100 ? 'warning' : 'safe' %>">
+                <%= inputData.glucose %> mg/dL
+              </span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Blood Pressure</span>
+              <span class="metric-value <%= inputData.bloodPressure > 90 ? 'danger' : inputData.bloodPressure > 80 ? 'warning' : 'safe' %>">
+                <%= inputData.bloodPressure %> mm Hg
+              </span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Skin Thickness</span>
+              <span class="metric-value"><%= inputData.skinThickness %> mm</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Insulin</span>
+              <span class="metric-value <%= inputData.insulin > 200 ? 'danger' : 'safe' %>">
+                <%= inputData.insulin %> mu U/ml
+              </span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">BMI</span>
+              <span class="metric-value <%= inputData.bmi > 30 ? 'danger' : inputData.bmi > 25 ? 'warning' : 'safe' %>">
+                <%= inputData.bmi %>
+              </span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Diabetes Pedigree</span>
+              <span class="metric-value"><%= inputData.diabetesPedigree %></span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Age</span>
+              <span class="metric-value"><%= inputData.age %> years</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="results-grid">
+        <div class="result-card recs-card">
+          <h2>💡 Personalized Recommendations</h2>
+          <div class="recs-list">
+            <% result.recommendations.forEach(rec => { %>
+              <div class="rec-item">
+                <p><%= rec %></p>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+
+        <div class="result-card prevention-card">
+          <h2>🛡️ Prevention Methods</h2>
+          <div class="recs-list">
+            <% result.prevention_methods.forEach(method => { %>
+              <div class="rec-item prevention">
+                <p><%= method %></p>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="result-actions">
+        <a href="/predict" class="btn btn-primary btn-lg" id="newPrediction">
+          🔄 New Prediction
+        </a>
+        <a href="/dashboard" class="btn btn-glass btn-lg" id="backToDashboard">
+          📊 Back to Dashboard
+        </a>
+        <a href="/health-tips" class="btn btn-glass btn-lg" id="viewTips">
+          💡 Health Tips
+        </a>
+      </div>
+
+      <div class="disclaimer">
+        <p>⚕️ <strong>Disclaimer:</strong> This prediction is generated by machine learning algorithms for educational purposes only.
+        It is not a substitute for professional medical advice. Please consult a healthcare provider for diagnosis and treatment.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/chatbot.js"></script>
+</body>
+</html>

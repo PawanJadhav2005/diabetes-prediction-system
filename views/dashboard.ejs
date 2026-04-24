@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — DiabetesAI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+</head>
+<body class="dashboard-page">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🩺</span>
+        <span class="logo-text">DiabetesAI</span>
+      </a>
+      <div class="nav-links">
+        <a href="/dashboard" class="nav-link active">Dashboard</a>
+        <a href="/predict" class="nav-link">Predict</a>
+        <a href="/health-tips" class="nav-link">Health Tips</a>
+        <a href="/profile" class="nav-link">Profile</a>
+        <a href="/logout" class="nav-link btn-outline">Logout</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Welcome Header -->
+      <div class="dashboard-header">
+        <div>
+          <h1 class="page-title">Welcome back, <span class="gradient-text"><%= user.fullName.split(' ')[0] %></span> 👋</h1>
+          <p class="page-subtitle">Here's an overview of your health insights</p>
+        </div>
+        <a href="/predict" class="btn btn-primary" id="newPredictionBtn">
+          <span>+ New Prediction</span>
+        </a>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">📊</div>
+          <div class="stat-info">
+            <span class="stat-value"><%= predictions.length %></span>
+            <span class="stat-label">Total Predictions</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">🎯</div>
+          <div class="stat-info">
+            <% const latestRisk = predictions.length > 0 ? predictions[0].riskLevel : 'N/A'; %>
+            <span class="stat-value"><%= latestRisk %></span>
+            <span class="stat-label">Latest Risk Level</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">🧠</div>
+          <div class="stat-info">
+            <span class="stat-value">2</span>
+            <span class="stat-label">ML Models Used</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">⚡</div>
+          <div class="stat-info">
+            <% const latestProb = predictions.length > 0 ? predictions[0].probability + '%' : 'N/A'; %>
+            <span class="stat-value"><%= latestProb %></span>
+            <span class="stat-label">Latest Probability</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="section-header-inline">
+        <h2>Quick Actions</h2>
+      </div>
+      <div class="actions-grid">
+        <a href="/predict" class="action-card" id="actionPredict">
+          <div class="action-icon">🔬</div>
+          <h3>New Prediction</h3>
+          <p>Analyze your health data with AI</p>
+        </a>
+        <a href="/health-tips" class="action-card" id="actionTips">
+          <div class="action-icon">💡</div>
+          <h3>Health Tips</h3>
+          <p>Browse prevention & lifestyle guidance</p>
+        </a>
+        <a href="/profile" class="action-card" id="actionProfile">
+          <div class="action-icon">📋</div>
+          <h3>View History</h3>
+          <p>Review all past predictions</p>
+        </a>
+      </div>
+
+      <!-- Recent Predictions -->
+      <div class="section-header-inline">
+        <h2>Recent Predictions</h2>
+      </div>
+      <% if (predictions.length === 0) { %>
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <h3>No predictions yet</h3>
+          <p>Make your first diabetes risk prediction to see results here.</p>
+          <a href="/predict" class="btn btn-primary">Make First Prediction</a>
+        </div>
+      <% } else { %>
+        <div class="predictions-table-wrapper">
+          <table class="predictions-table" id="predictionsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Glucose</th>
+                <th>BMI</th>
+                <th>Age</th>
+                <th>Risk Level</th>
+                <th>Probability</th>
+                <th>Best Model</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% predictions.forEach((p, i) => { %>
+                <tr>
+                  <td><%= i + 1 %></td>
+                  <td><%= new Date(p.createdAt).toLocaleDateString() %></td>
+                  <td><%= p.glucose %></td>
+                  <td><%= p.bmi %></td>
+                  <td><%= p.age %></td>
+                  <td>
+                    <span class="risk-badge risk-<%= p.riskLevel.toLowerCase().replace(' ', '-') %>">
+                      <%= p.riskLevel %>
+                    </span>
+                  </td>
+                  <td><%= p.probability %>%</td>
+                  <td><%= p.bestModel %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/chatbot.js"></script>
+</body>
+</html>

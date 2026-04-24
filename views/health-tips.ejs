@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Tips — DiabetesAI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+</head>
+<body class="tips-page">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🩺</span>
+        <span class="logo-text">DiabetesAI</span>
+      </a>
+      <div class="nav-links">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/predict" class="nav-link">Predict</a>
+        <a href="/health-tips" class="nav-link active">Health Tips</a>
+        <a href="/profile" class="nav-link">Profile</a>
+        <a href="/logout" class="nav-link btn-outline">Logout</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Health Guide</span>
+        <h1 class="section-title">💡 Health Tips & <span class="gradient-text">Prevention</span></h1>
+        <p class="section-subtitle">Evidence-based guidance to help prevent and manage diabetes</p>
+      </div>
+
+      <!-- Diet Section -->
+      <div class="tips-category" id="diet">
+        <div class="category-header">
+          <div class="category-icon" style="background: linear-gradient(135deg, #10b981, #059669);">🥗</div>
+          <h2>Diet & Nutrition</h2>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3>Choose Complex Carbs</h3>
+            <p>Replace refined carbohydrates with whole grains, legumes, and vegetables. These release glucose slowly, preventing blood sugar spikes.</p>
+            <span class="tip-tag">🌾 Whole Grains</span>
+          </div>
+          <div class="tip-card">
+            <h3>Increase Fiber Intake</h3>
+            <p>Aim for 25-30g of fiber daily. Fiber slows digestion and helps control blood sugar. Good sources: oats, beans, berries, and broccoli.</p>
+            <span class="tip-tag">🥦 Fiber Rich</span>
+          </div>
+          <div class="tip-card">
+            <h3>Healthy Fats</h3>
+            <p>Include omega-3 fatty acids from fish, walnuts, and flaxseed. Avoid trans fats and limit saturated fats to improve insulin sensitivity.</p>
+            <span class="tip-tag">🐟 Omega-3</span>
+          </div>
+          <div class="tip-card">
+            <h3>Control Portions</h3>
+            <p>Use the plate method: ½ vegetables, ¼ lean protein, ¼ whole grains. This naturally controls calorie and carb intake.</p>
+            <span class="tip-tag">🍽️ Portions</span>
+          </div>
+          <div class="tip-card">
+            <h3>Limit Added Sugars</h3>
+            <p>Reduce intake of sugary beverages, sweets, and processed foods. Read labels — sugar hides in many packaged foods.</p>
+            <span class="tip-tag">🚫 Low Sugar</span>
+          </div>
+          <div class="tip-card">
+            <h3>Stay Hydrated</h3>
+            <p>Drink 8-10 glasses of water daily. Proper hydration helps kidneys flush excess blood sugar through urine.</p>
+            <span class="tip-tag">💧 Hydration</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise Section -->
+      <div class="tips-category" id="exercise">
+        <div class="category-header">
+          <div class="category-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">🏃</div>
+          <h2>Exercise & Activity</h2>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3>150 Minutes Per Week</h3>
+            <p>Aim for at least 150 minutes of moderate aerobic activity per week. Walking, swimming, and cycling are excellent choices.</p>
+            <span class="tip-tag">🚶 Aerobic</span>
+          </div>
+          <div class="tip-card">
+            <h3>Strength Training</h3>
+            <p>Include resistance exercises 2-3 times per week. Building muscle improves insulin sensitivity and glucose uptake.</p>
+            <span class="tip-tag">💪 Strength</span>
+          </div>
+          <div class="tip-card">
+            <h3>Post-Meal Walks</h3>
+            <p>A 15-minute walk after meals can reduce blood sugar spikes by up to 30%. Make it a daily habit.</p>
+            <span class="tip-tag">🚶‍♂️ Walking</span>
+          </div>
+          <div class="tip-card">
+            <h3>Reduce Sitting Time</h3>
+            <p>Break up prolonged sitting every 30 minutes. Stand, stretch, or walk briefly to improve blood flow and glucose metabolism.</p>
+            <span class="tip-tag">🧘 Movement</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lifestyle Section -->
+      <div class="tips-category" id="lifestyle">
+        <div class="category-header">
+          <div class="category-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">🌙</div>
+          <h2>Lifestyle & Wellness</h2>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3>Quality Sleep</h3>
+            <p>Get 7-8 hours of sleep nightly. Poor sleep disrupts insulin production and increases hunger hormones.</p>
+            <span class="tip-tag">😴 Sleep</span>
+          </div>
+          <div class="tip-card">
+            <h3>Manage Stress</h3>
+            <p>Chronic stress raises cortisol, which increases blood sugar. Practice meditation, deep breathing, or yoga daily.</p>
+            <span class="tip-tag">🧘‍♀️ Mindfulness</span>
+          </div>
+          <div class="tip-card">
+            <h3>Quit Smoking</h3>
+            <p>Smokers are 30-40% more likely to develop type 2 diabetes. Quitting improves insulin sensitivity within weeks.</p>
+            <span class="tip-tag">🚭 No Smoking</span>
+          </div>
+          <div class="tip-card">
+            <h3>Limit Alcohol</h3>
+            <p>If you drink, limit to 1 drink/day for women, 2 for men. Excessive alcohol can cause blood sugar fluctuations.</p>
+            <span class="tip-tag">🍷 Moderate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monitoring Section -->
+      <div class="tips-category" id="monitoring">
+        <div class="category-header">
+          <div class="category-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">📋</div>
+          <h2>Health Monitoring</h2>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3>Regular Check-ups</h3>
+            <p>Visit your doctor at least once a year. Get HbA1c, fasting glucose, and lipid panel tests to catch issues early.</p>
+            <span class="tip-tag">🏥 Check-ups</span>
+          </div>
+          <div class="tip-card">
+            <h3>Monitor Blood Sugar</h3>
+            <p>If you're at risk, invest in a home glucometer. Track fasting and post-meal glucose levels regularly.</p>
+            <span class="tip-tag">📊 Tracking</span>
+          </div>
+          <div class="tip-card">
+            <h3>Know Your Numbers</h3>
+            <p>Understand your key health metrics: fasting glucose (< 100 mg/dL), HbA1c (< 5.7%), BMI (18.5-24.9), BP (< 120/80).</p>
+            <span class="tip-tag">🔢 Metrics</span>
+          </div>
+          <div class="tip-card">
+            <h3>Family History</h3>
+            <p>If diabetes runs in your family, start screening earlier and more frequently. Genetic risk doesn't mean certainty — lifestyle matters.</p>
+            <span class="tip-tag">👨‍👩‍👧 Family</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips-cta">
+        <a href="/predict" class="btn btn-primary btn-lg">🔬 Check Your Risk Now</a>
+        <a href="/dashboard" class="btn btn-glass btn-lg">📊 Back to Dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/chatbot.js"></script>
+</body>
+</html>

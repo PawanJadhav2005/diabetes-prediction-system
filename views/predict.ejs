@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predict — DiabetesAI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+</head>
+<body class="predict-page">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🩺</span>
+        <span class="logo-text">DiabetesAI</span>
+      </a>
+      <div class="nav-links">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/predict" class="nav-link active">Predict</a>
+        <a href="/health-tips" class="nav-link">Health Tips</a>
+        <a href="/profile" class="nav-link">Profile</a>
+        <a href="/logout" class="nav-link btn-outline">Logout</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="predict-header">
+        <h1 class="page-title">🔬 <span class="gradient-text">Diabetes Risk</span> Prediction</h1>
+        <p class="page-subtitle">Enter your medical parameters below. Our AI ensemble (Random Forest + XGBoost) will analyze your data.</p>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-error" id="predictError">
+          <span>⚠️</span> <%= error %>
+        </div>
+      <% } %>
+
+      <div class="predict-card">
+        <form method="POST" action="/predict" class="predict-form" id="predictForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pregnancies">
+                Pregnancies
+                <span class="tooltip" data-tip="Number of times pregnant">ℹ️</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="pregnancies" name="pregnancies" placeholder="0" min="0" max="20" step="1" required value="0">
+              </div>
+              <span class="input-hint">Range: 0-20</span>
+            </div>
+
+            <div class="form-group">
+              <label for="glucose">
+                Glucose Level
+                <span class="tooltip" data-tip="Plasma glucose concentration (mg/dL) after 2 hours in an oral glucose tolerance test">ℹ️</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="glucose" name="glucose" placeholder="120" min="0" max="300" step="1" required>
+              </div>
+              <span class="input-hint">Normal: 70-140 mg/dL</span>
+            </div>
+
+            <div class="form-group">
+              <label for="bloodPressure">
+                Blood Pressure
+                <span class="tooltip" data-tip="Diastolic blood pressure (mm Hg)">ℹ️</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="bloodPressure" name="bloodPressure" placeholder="80" min="0" max="200" step="1" required>
+              </div>
+              <span class="input-hint">Normal: 60-80 mm Hg</span>
+            </div>
+
+            <div class="form-group">
+              <label for="skinThickness">
+                Skin Thickness
+                <span class="tooltip" data-tip="Triceps skin fold thickness (mm)">ℹ️</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="skinThickness" name="skinThickness" placeholder="20" min="0" max="100" step="1" required value="0">
+              </div>
+              <span class="input-hint">Normal: 10-50 mm</span>
+            </div>
+
+            <div class="form-group">
+              <label for="insulin">
+                Insulin Level
+                <span class="tooltip" data-tip="2-Hour serum insulin (mu U/ml)">ℹ️</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="insulin" name="insulin" placeholder="80" min="0" max="900" step="1" required value="0">
+              </div>
+              <span class="input-hint">Normal: 16-166 mu U/ml</span>
+            </div>
+
+            <div class="form-group">
+              <label for="bmi">
+                BMI
+                <span class="tooltip" data-tip="Body Mass Index (weight in kg / height in m²)">ℹ️</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="bmi" name="bmi" placeholder="25.0" min="0" max="70" step="0.1" required>
+              </div>
+              <span class="input-hint">Normal: 18.5-24.9</span>
+            </div>
+
+            <div class="form-group">
+              <label for="diabetesPedigree">
+                Diabetes Pedigree
+                <span class="tooltip" data-tip="Diabetes pedigree function — a measure of genetic influence">ℹ️</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="diabetesPedigree" name="diabetesPedigree" placeholder="0.5" min="0" max="2.5" step="0.001" required>
+              </div>
+              <span class="input-hint">Range: 0.078-2.42</span>
+            </div>
+
+            <div class="form-group">
+              <label for="age">
+                Age
+                <span class="tooltip" data-tip="Your age in years">ℹ️</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="age" name="age" placeholder="30" min="1" max="120" step="1" required>
+              </div>
+              <span class="input-hint">Range: 1-120 years</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="predictBtn">
+              <span>🧠 Analyze with AI</span>
+            </button>
+            <button type="reset" class="btn btn-glass btn-lg" id="resetBtn">
+              <span>🔄 Reset</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/chatbot.js"></script>
+</body>
+</html>

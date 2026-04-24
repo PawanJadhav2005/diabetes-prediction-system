@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — DiabetesAI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+</head>
+<body class="profile-page">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🩺</span>
+        <span class="logo-text">DiabetesAI</span>
+      </a>
+      <div class="nav-links">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/predict" class="nav-link">Predict</a>
+        <a href="/health-tips" class="nav-link">Health Tips</a>
+        <a href="/profile" class="nav-link active">Profile</a>
+        <a href="/logout" class="nav-link btn-outline">Logout</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Profile Header -->
+      <div class="profile-header-card">
+        <div class="profile-avatar">
+          <span><%= user.fullName.charAt(0).toUpperCase() %></span>
+        </div>
+        <div class="profile-info">
+          <h1 class="profile-name"><%= user.fullName %></h1>
+          <p class="profile-email"><%= user.email %></p>
+          <div class="profile-meta">
+            <% if (user.age) { %>
+              <span class="meta-item">📅 Age: <%= user.age %></span>
+            <% } %>
+            <% if (user.gender) { %>
+              <span class="meta-item">⚧ Gender: <%= user.gender %></span>
+            <% } %>
+            <span class="meta-item">📊 Predictions: <%= predictions.length %></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction History -->
+      <div class="section-header-inline">
+        <h2>📋 Prediction History</h2>
+      </div>
+
+      <% if (predictions.length === 0) { %>
+        <div class="empty-state">
+          <div class="empty-icon">📊</div>
+          <h3>No prediction history</h3>
+          <p>Your diabetes risk predictions will appear here after your first analysis.</p>
+          <a href="/predict" class="btn btn-primary">Make First Prediction</a>
+        </div>
+      <% } else { %>
+        <div class="predictions-table-wrapper">
+          <table class="predictions-table" id="historyTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Glucose</th>
+                <th>BP</th>
+                <th>BMI</th>
+                <th>Age</th>
+                <th>Risk Level</th>
+                <th>Probability</th>
+                <th>Severity</th>
+                <th>Best Model</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% predictions.forEach((p, i) => { %>
+                <tr>
+                  <td><%= i + 1 %></td>
+                  <td><%= new Date(p.createdAt).toLocaleDateString() %></td>
+                  <td><%= p.glucose %></td>
+                  <td><%= p.bloodPressure %></td>
+                  <td><%= p.bmi %></td>
+                  <td><%= p.age %></td>
+                  <td>
+                    <span class="risk-badge risk-<%= p.riskLevel.toLowerCase().replace(' ', '-') %>">
+                      <%= p.riskLevel %>
+                    </span>
+                  </td>
+                  <td><%= p.probability %>%</td>
+                  <td><%= p.severityScore %>/10</td>
+                  <td><%= p.bestModel %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+
+      <div class="profile-actions">
+        <a href="/predict" class="btn btn-primary">🔬 New Prediction</a>
+        <a href="/dashboard" class="btn btn-glass">📊 Dashboard</a>
+        <a href="/logout" class="btn btn-outline-danger">🚪 Logout</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/chatbot.js"></script>
+</body>
+</html>
